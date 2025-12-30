@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Form Validation</title>
+    <style>
+        body { font-family: Arial; }
+        .error { color: red; font-size: 14px; }
+    </style>
+</head>
+<style>
+form{
+    text-align: center;
+    height: 360px;
+}
+
+#Regformheading{
+    color: red;
+    font-size:xx-large;
+}
+</style>
+<body style="background-color: black; color: white;">
+
+
+
+<form onsubmit="return validateForm()">
+    <h2 id = "Regformheading">Registration Form</h2>
+    Name: <br>
+    <input type="text" id="name">
+    <div id="nameError" class="error"></div><br>
+
+    Email: <br>
+    <input type="text" id="email">
+    <div id="emailError" class="error"></div><br>
+
+    Password: <br>
+    <input type="password" id="password">
+    <div id="passError" class="error"></div><br>
+
+    Age: <br>
+    <input type="number" id="age">
+    <div id="ageError" class="error"></div><br>
+
+    <button type="submit">Submit</button>
+</form>
+
+<script>
+function validateForm() {
+    var valid = true;
+
+    var name = document.getElementById("name").value;
+    var email = document.getElementById("email").value;
+    var password = document.getElementById("password").value;
+    var age = document.getElementById("age").value;
+
+    document.getElementById("nameError").innerHTML = "";
+    document.getElementById("emailError").innerHTML = "";
+    document.getElementById("passError").innerHTML = "";
+    document.getElementById("ageError").innerHTML = "";
+
+    if (name === "") {
+        document.getElementById("nameError").innerHTML = "Name is required";
+        valid = false;
+    }
+
+    var emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+    if (!email.match(emailPattern)) {
+        document.getElementById("emailError").innerHTML = "Enter valid email";
+        valid = false;
+    }
+
+    if (password.length < 6) {
+        document.getElementById("passError").innerHTML = "Password must be at least 6 characters";
+        valid = false;
+    }
+
+    if (age === "" || age < 18) {
+        document.getElementById("ageError").innerHTML = "Age must be 18 or above";
+        valid = false;
+    }
+
+    return valid;
+}
+</script>
+
+</body>
+</html>
